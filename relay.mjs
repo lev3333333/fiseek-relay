@@ -48,7 +48,7 @@ async function montage(buffer, n, size) {
     } catch (e) {}
     if (!dur || !isFinite(dur)) dur = n;
 
-    const cols = n <= 1 ? 1 : 2;
+    const cols = n <= 1 ? 1 : (n <= 6 ? 2 : 4);
     const rows = Math.ceil(n / cols);
     const files = [];
     for (let i = 0; i < n; i++) {
@@ -79,7 +79,7 @@ const server = http.createServer(async (req, res) => {
     return res.end("not found");
   }
   const src = url.searchParams.get("url") || "";
-  const n = Math.min(6, Math.max(1, Number(url.searchParams.get("n") || 4)));
+  const n = Math.min(12, Math.max(1, Number(url.searchParams.get("n") || 4)));
   const size = Math.min(800, Math.max(160, Number(url.searchParams.get("size") || 480)));
   if (!/^https?:\/\//.test(src)) {
     res.writeHead(400);
